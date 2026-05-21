@@ -1,65 +1,96 @@
-import Image from "next/image";
+import HeroSection from "@/components/sections/HeroSection";
+import TrustBar from "@/components/sections/TrustBar";
+import ServicesSection from "@/components/sections/ServicesSection";
+import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import FinancingBanner from "@/components/sections/FinancingBanner";
+import MembershipSection from "@/components/sections/MembershipSection";
+import TestimonialCarousel from "@/components/sections/TestimonialCarousel";
+import ServiceAreaGrid from "@/components/sections/ServiceAreaGrid";
+import FAQAccordion from "@/components/sections/FAQAccordion";
+import CTASection from "@/components/sections/CTASection";
+import { BUSINESS_INFO } from "@/lib/constants";
 
 export default function Home() {
+  const businessSchema = {
+    "@context": "https://schema.org",
+    "@type": "HVACBusiness",
+    "name": BUSINESS_INFO.name,
+    "image": [
+      "https://fireandicecolumbus.example.com/images/hero_hvac_tech.png",
+      "https://fireandicecolumbus.example.com/images/service_compressor.png",
+      "https://fireandicecolumbus.example.com/images/home_comfort.png",
+      "https://fireandicecolumbus.example.com/images/furnace_maintenance.png"
+    ],
+    "@id": "https://fireandicecolumbus.example.com/#hvacbusiness",
+    "url": "https://fireandicecolumbus.example.com",
+    "telephone": BUSINESS_INFO.phone,
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "848 Freeway Dr N",
+      "addressLocality": "Columbus",
+      "addressRegion": "OH",
+      "postalCode": "43229",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.0886,
+      "longitude": -82.9961
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "21:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": BUSINESS_INFO.rating.toString(),
+      "reviewCount": BUSINESS_INFO.reviewsCount.toString()
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Columbus" },
+      { "@type": "City", "name": "Dublin" },
+      { "@type": "City", "name": "Westerville" },
+      { "@type": "City", "name": "Hilliard" },
+      { "@type": "City", "name": "Grove City" },
+      { "@type": "City", "name": "Reynoldsburg" },
+      { "@type": "City", "name": "Gahanna" },
+      { "@type": "City", "name": "Powell" },
+      { "@type": "City", "name": "Upper Arlington" },
+      { "@type": "City", "name": "New Albany" }
+    ]
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* Schema Injection */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+      />
+      <HeroSection />
+      <TrustBar />
+      <ServicesSection />
+      <WhyChooseUs />
+      <FinancingBanner />
+      <MembershipSection />
+      <TestimonialCarousel />
+      <ServiceAreaGrid />
+      <FAQAccordion />
+      <CTASection />
+    </>
   );
 }
+

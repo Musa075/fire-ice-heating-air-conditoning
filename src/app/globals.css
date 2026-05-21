@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+  
+  --color-hvac-navy: #0F172A;
+  --color-hvac-blue: #38BDF8;
+  --color-hvac-orange: #F97316;
+  --color-hvac-slate: #475569;
+  --color-hvac-dark: #1E293B;
+  --color-hvac-light: #F8FAFC;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #1e293b;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 700;
+    color: #0f172a;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Ensure headings inside dark-background or text-white containers inherit white/light colors instead of default dark navy */
+.text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6,
+.text-slate-100 h1, .text-slate-100 h2, .text-slate-100 h3, .text-slate-100 h4, .text-slate-100 h5, .text-slate-100 h6,
+.bg-hvac-navy h1, .bg-hvac-navy h2, .bg-hvac-navy h3, .bg-hvac-navy h4, .bg-hvac-navy h5, .bg-hvac-navy h6,
+.from-hvac-navy h1, .from-hvac-navy h2, .from-hvac-navy h3, .from-hvac-navy h4, .from-hvac-navy h5, .from-hvac-navy h6 {
+  color: inherit;
 }
